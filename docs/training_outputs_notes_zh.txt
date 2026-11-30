@@ -1,0 +1,35 @@
+weights/ 
+存放训练完成的模型权重文件，包含 best.pt 和 last.pt
+�6�1 best.pt：验证集上表现最优的模型
+�6�1 last.pt：最后一个 epoch 的模型
+
+args.yaml
+记录训练时的所有超参数配置
+
+F1_curve.png    F1 分数随训练轮次的变化曲线
+
+P_curve.png    精确率（Precision）变化曲线
+
+PR_curve.png    精确率-召回率曲线（Precision-Recall Curve）
+
+R_curve.png    召回率（Recall）变化曲线
+
+events.out.tfevents.    TensorFlow 事件日志（用于 TensorBoard 可视化）
+
+confusion_matrix.png    混淆矩阵图
+
+confusion_matrix_normalized.png    归一化混淆矩阵
+
+labels.jpg    所有训练样本的标签分布热力图
+
+labels_correlogram.jpg    标签相关性图
+
+train_batch0.jpg, train_batch1.jpg, ...    训练批次的输入图像拼接图
+
+val_batch0_labels.jpg, val_batch0_pred.jpg    验证集真实标签 vs 预测结果对比图
+
+val_batch1_labels.jpg, val_batch1_pred.jpg    同上，不同批次的验证结果
+
+results.csv    训练全过程的数值结果汇总
+
+results.png    性能指标综合图

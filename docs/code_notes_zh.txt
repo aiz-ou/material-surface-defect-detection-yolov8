@@ -1,0 +1,54 @@
+web.py 
+主应用入口，基于streamlit搭建网页
+顶部定义辅助函数
+主类：Detection_UI，负责 UI 布局、用户交互、模型调用和结果管理
+show_results_page 训练结果展示
+
+train.py
+自动化训练 YOLOv8 缺陷检测模型。
+设备选择：device = "0" if torch.cuda.is_available() else "cpu"
+加载模型：model = YOLO(model='./cfg/models/v8/yolov8', task='detect')
+保存路径：runs/detect/train_v8_data
+
+log.py
+日志记录与结果管理模块
+save_chinese_image(file_path, image_array) 保存含中文路径/文件名的图像
+ResultLogger 临时拼接单次检测结果（兼容旧接口）
+save_to_csv() 将内存中的有效数据追加写入 CSV 文件（mode='a'）
+
+chinese_name_list.py
+中英文标签映射表 
+
+model.py
+检测缺陷，评估其力学危险程度，服务于工程决策。
+postprocess(pred) 将原始检测结果转换为包含力学风险的结构化输出
+calculate_mechanics_risk(defect_info, material_params)计算风险的核心函数
+_classify_criticality(risk_score)根据风险值划分等级
+
+ui.py
+启动 Streamlit Web 应用的入口脚本，
+关键函数：
+sys.executable可 获取当前 Python 解释器路径，确保在虚拟环境、打包环境中也能正确启动。
+
+ui_style.py
+定义 Streamlit 界面的全局 CSS 样式
+
+utils.py
+提供通用工具函数，避免在 web.py 中重复编写基础逻辑
+关键函数：
+save_uploaded_file() ：将用户上传的图片/视频临时保存到 tempDir/ 目录。
+concat_results()：将检测结果组织成 pandas.DataFrame，便于在 Streamlit 中以表格形式展示。
+load_default_image()：加载默认占位图（icon/ini-image.png），用于初始化界面显示，避免空白。
+get_camera_names()：自动探测可用摄像头设备（索引 0~9），返回列表供用户选择。
+
+main.py
+解决“打包成 .exe 后资源文件丢失的问题。
+resource_path()兼容开发态（sys._MEIPASS 不存在）和打包态（PyInstaller 临时解压目录）
+
+setup.py：面向最终用户的“一键安装脚本”，降低使用门槛。
+可以实现：
+1）创建/激活虚拟环境并安装依赖 (推荐)
+2) 仅安装依赖到当前 Python
+3) 创建桌面快捷方式
+4) 打包为单文件 exe（需 PyInstaller）
+

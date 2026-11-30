@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+tempDir/
+runs/
+datasets/
+*.caj
+*.mp4
+*.pptx
+*.zip
+events.out.tfevents.*
+last.pt
