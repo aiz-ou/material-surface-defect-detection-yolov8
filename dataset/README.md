@@ -1,14 +1,14 @@
 # Dataset / 数据集
 
-**EN** — The dataset (YOLO format, 5 classes) is **not stored in the git history** because it is large (~744 MB, ~19k files). Download `dataset.zip` from the repository's [Releases](../../releases) page and unzip it to `datasets/data/` in the project root.
+**EN** — The dataset (YOLO format, 5 classes) is **not stored in the git history** because it is large (~744 MB, ~11k files). Download `dataset.zip` from the repository's [Releases](../../releases) page and unzip it to `datasets/data/` in the project root.
 
-**中文** — 数据集（YOLO 格式，5 类）体积较大（约 744 MB、近 2 万个文件），不放在 git 历史中。请到本仓库 [Releases](../../releases) 页面下载 `dataset.zip`，解压到项目根目录的 `datasets/data/`。
+**中文** — 数据集（YOLO 格式，5 类）体积较大（约 744 MB、上万个文件），不放在 git 历史中。请到本仓库 [Releases](../../releases) 页面下载 `dataset.zip`，解压到项目根目录的 `datasets/data/`。
 
 | Split | Images |
 |---|---|
 | train | 8463 |
-| valid | 834 |
-| test | 420 |
+| valid | 832 |
+| test | 418 |
 
 Classes / 类别: `Chipping, Dirt, Pitting, Rusting, ThermalCracking` (`nc: 5`)
 
